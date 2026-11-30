@@ -49,7 +49,7 @@
 
             <!-- Bloque Estadístico -->
             <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-6">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem;">
                     <!-- Total Integrantes -->
                     <div class="rounded-2xl p-5 bg-gradient-to-br from-slate-50 to-white border border-slate-200/80 border-b-4 border-b-[#0b4377] flex items-center justify-between">
                         <div>
@@ -83,14 +83,33 @@
                         </div>
                     </div>
 
-                    <!-- Pendientes -->
+                    <!-- No Asistirán -->
                     <div class="rounded-2xl p-5 bg-gradient-to-br from-rose-50/40 to-white border border-rose-200/70 border-b-4 border-b-[#e91e63] flex items-center justify-between">
                         <div>
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-rose-700/80">Pendientes por Confirmar</p>
-                            <p class="text-3xl font-black text-[#e91e63] mt-1">{{ $groupStats['pendientes'] }}</p>
-                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Sin respuesta aún</p>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-rose-700/80">No Podrán Asistir</p>
+                            <div class="flex items-baseline gap-2 mt-1">
+                                <p class="text-3xl font-black text-[#e91e63]">{{ $groupStats['no_asisten'] }}</p>
+                                <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[10px] font-extrabold">
+                                    {{ $groupStats['porcentaje_no_asisten'] }}%
+                                </span>
+                            </div>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Inasistencia notificada</p>
                         </div>
                         <div class="w-12 h-12 rounded-2xl bg-[#e91e63]/10 text-[#e91e63] flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Pendientes -->
+                    <div class="rounded-2xl p-5 bg-gradient-to-br from-amber-50/40 to-white border border-amber-200/70 border-b-4 border-b-amber-400 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700/80">Pendientes por Confirmar</p>
+                            <p class="text-3xl font-black text-amber-500 mt-1">{{ $groupStats['pendientes'] }}</p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Sin respuesta aún</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
@@ -100,25 +119,33 @@
 
                 <!-- Barra de Progreso del Grupo -->
                 <div class="pt-2">
-                    <div class="flex items-center justify-between text-xs font-bold mb-2">
-                        <span class="text-slate-500 uppercase tracking-wider">Progreso de Confirmación del Grupo</span>
-                        <span class="text-[#0b4377]">{{ $groupStats['confirmados'] }} de {{ $groupStats['total'] }} participantes ({{ $groupStats['porcentaje'] }}%)</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold mb-2">
+                        <span class="text-slate-500 uppercase tracking-wider">Progreso de Respuesta del Grupo</span>
+                        <span class="text-[#0b4377]">
+                            {{ $groupStats['confirmados'] }} asisten ({{ $groupStats['porcentaje'] }}%) • {{ $groupStats['no_asisten'] }} no asisten • {{ $groupStats['pendientes'] }} pendientes de {{ $groupStats['total'] }}
+                        </span>
                     </div>
-                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#0b4377] via-[#00aeef] to-emerald-500 rounded-full transition-all duration-500" style="width: {{ $groupStats['porcentaje'] }}%"></div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
+                        <div class="h-full bg-gradient-to-r from-[#0b4377] via-[#00aeef] to-emerald-500 transition-all duration-500" style="width: {{ $groupStats['porcentaje'] }}%"></div>
+                        <div class="h-full bg-[#e91e63] transition-all duration-500" style="width: {{ $groupStats['porcentaje_no_asisten'] }}%"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Tabla Completa del Grupo -->
             <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
-                <div class="bg-gradient-to-r from-[#0b4377] to-[#13599b] px-6 py-4 flex items-center justify-between">
+                <div class="bg-gradient-to-r from-[#0b4377] to-[#13599b] px-6 py-4 flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-bold uppercase tracking-widest text-white">
                         Listado Oficial de Invitaciones Personalizadas
                     </span>
-                    <span class="bg-white/15 text-white px-3.5 py-1 rounded-full text-xs font-semibold">
-                        {{ $groupStats['confirmados'] }} / {{ $groupStats['total'] }} Confirmados
-                    </span>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-white/15 text-white px-3.5 py-1 rounded-full text-xs font-semibold">
+                            {{ $groupStats['confirmados'] }} / {{ $groupStats['total'] }} Confirmados
+                        </span>
+                        <span class="bg-[#e91e63]/80 text-white px-3.5 py-1 rounded-full text-xs font-semibold">
+                            {{ $groupStats['no_asisten'] }} No asisten
+                        </span>
+                    </div>
                 </div>
 
                 <div class="overflow-x-auto">
@@ -134,6 +161,11 @@
                         </thead>
                         <tbody class="bg-white divide-y divide-slate-100">
                             @foreach($students as $student)
+                                @php
+                                    $estadoActual = $student->asistencia_confirmada
+                                        ? 'confirmado'
+                                        : ($student->no_asistira ? 'no_asistira' : 'pendiente');
+                                @endphp
                                 <tr class="hover:bg-slate-50/80 transition-colors">
                                     <td class="px-5 py-4 whitespace-nowrap text-xs font-bold text-slate-600 font-mono">
                                         {{ $student->codigo }}
@@ -150,6 +182,11 @@
                                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
                                                 Confirmada
                                             </span>
+                                        @elseif($student->no_asistira)
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 gap-1.5">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-[#e91e63]"></span>
+                                                No asistirá
+                                            </span>
                                         @else
                                             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 gap-1.5">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
@@ -158,7 +195,13 @@
                                         @endif
                                     </td>
                                     <td class="px-5 py-4 whitespace-nowrap text-xs text-slate-500">
-                                        {{ $student->confirmado_en ? $student->confirmado_en->format('d/m/Y h:i A') : 'Sin registrar' }}
+                                        @if($student->asistencia_confirmada && $student->confirmado_en)
+                                            {{ $student->confirmado_en->format('d/m/Y h:i A') }}
+                                        @elseif($student->no_asistira && $student->rechazado_en)
+                                            {{ $student->rechazado_en->format('d/m/Y h:i A') }}
+                                        @else
+                                            Sin registrar
+                                        @endif
                                     </td>
                                     <td class="px-5 py-4 whitespace-nowrap text-right text-xs font-medium space-x-1.5">
                                         <button type="button"
@@ -168,7 +211,7 @@
                                             data-nombre="{{ $student->nombre_completo }}"
                                             data-carrera="{{ $student->carrera }}"
                                             data-grupo="{{ $student->grupo }}"
-                                            data-confirmado="{{ $student->asistencia_confirmada ? '1' : '0' }}"
+                                            data-estado="{{ $estadoActual }}"
                                             class="inline-flex items-center px-3 py-1.5 bg-amber-50 hover:bg-amber-500 text-amber-700 hover:text-white border border-amber-200/80 hover:border-amber-500 font-bold rounded-lg transition-colors gap-1.5">
                                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
@@ -208,7 +251,7 @@
             <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
                 <div>
                     <h3 class="text-base font-extrabold text-[#0b4377]">Editar Datos y Asistencia</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Actualiza la información o confirma manualmente al egresado.</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Actualiza la información o registra manualmente el estado del egresado.</p>
                 </div>
                 <button type="button" onclick="closeEditModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -244,10 +287,11 @@
                 </div>
 
                 <div class="pt-1">
-                    <label for="edit-asistencia" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Estado de Asistencia</label>
-                    <select id="edit-asistencia" name="asistencia_confirmada" class="w-full rounded-xl border-slate-300 focus:border-[#00aeef] focus:ring-[#00aeef] text-sm font-bold text-slate-800">
-                        <option value="1">Asistencia Confirmada (Reservar lugar)</option>
-                        <option value="0">Pendiente por Confirmar</option>
+                    <label for="edit-estado" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Estado de Asistencia</label>
+                    <select id="edit-estado" name="estado_asistencia" class="w-full rounded-xl border-slate-300 focus:border-[#00aeef] focus:ring-[#00aeef] text-sm font-bold text-slate-800">
+                        <option value="confirmado">Asistencia Confirmada (Reservar lugar)</option>
+                        <option value="no_asistira">No Podrá Asistir</option>
+                        <option value="pendiente">Pendiente por Confirmar</option>
                     </select>
                 </div>
 
@@ -287,7 +331,7 @@
             document.getElementById('edit-grupo').value = button.dataset.grupo || '';
             document.getElementById('edit-nombre').value = button.dataset.nombre || '';
             document.getElementById('edit-carrera').value = button.dataset.carrera || '';
-            document.getElementById('edit-asistencia').value = button.dataset.confirmado;
+            document.getElementById('edit-estado').value = button.dataset.estado || 'pendiente';
 
             modal.classList.remove('hidden');
             modal.classList.add('flex');

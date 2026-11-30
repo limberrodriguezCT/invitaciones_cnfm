@@ -1,10 +1,10 @@
 @php
     // VARIABLES EDITABLES DEL EVENTO (Modificar cuando se definan fecha y hora)
-    $fechaEvento   = 'Fecha por confirmar';
-    $horaEvento    = 'Hora por confirmar';
-    $lugarEvento   = 'Universidad Nacional Francisco Luis Espinoza, Recinto Universitario Dr. Alejandro Dávila Bolaños';
-    $urlMapaApp    = 'https://maps.app.goo.gl/wSsojG8QCnjZ1dPX9';
-    $urlMapaEmbed  = 'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d297.81011594244666!2d-86.36506220994059!3d13.139588835063241!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f718d9329e42623%3A0x8ca94699ba2f2dad!2sUNFLEP%2C%20Universidad%20Nacional%20Luis%20Francisco%20Espinoza%20Pineda!5e1!3m2!1ses!2sni!4v1795534679025!5m2!1ses!2sni';
+    $fechaEvento   = 'Viernes, 11 de diciembre de 2026';
+    $horaEvento    = '9:00 a.m.';
+    $lugarEvento   = 'Auditorio del Centro Tecnológico Olof Palme, Estelí, Nicaragua';
+    $urlMapaApp    = 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJb251K1aIcY8RExIInlNM9SA';
+    $urlMapaEmbed  = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1417.4256533236496!2d-86.29792162061865!3d13.001302239980536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f7188562b756e6f%3A0x20f54c539e081213!2sCENTRO%20TECNOL%C3%93GICO%20OLOF%20PALME-ESTELI!5e1!3m2!1ses!2sni!4v1796050596564!5m2!1ses!2sni';
 @endphp
 <!DOCTYPE html>
 <html lang="es">
@@ -175,7 +175,7 @@
                         </div>
 
                         <p class="mt-6 text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
-                            El Centro Nacional de Formación de Maestras y Maestros tiene el honor de invitarle a la ceremonia oficial de graduación por haber finalizado satisfactoriamente la carrera de:
+                            El Centro Nacional de Formación de Maestras y Maestros tiene el honor de invitarle a la ceremonia oficial de graduación por haber finalizado satisfactoriamente el:
                         </p>
 
                         <div class="mt-5 p-5 rounded-2xl bg-gradient-to-r from-slate-50 via-[#00aeef]/10 to-slate-50 border border-[#00aeef]/25">
@@ -616,4 +616,4 @@
         }
     </script>
 </body>
-</html>
+</html> 

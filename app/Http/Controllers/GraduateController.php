@@ -22,21 +22,25 @@ class GraduateController extends Controller
         $stats = [
             'total' => $graduates->count(),
             'confirmados' => $graduates->where('asistencia_confirmada', true)->count(),
-            'pendientes' => $graduates->where('asistencia_confirmada', false)->count(),
+            'no_asisten' => $graduates->where('no_asistira', true)->count(),
+            'pendientes' => $graduates->where('asistencia_confirmada', false)->where('no_asistira', false)->count(),
         ];
 
         $groups = $graduates->groupBy(function ($item) {
             return $item->grupo ?: 'GENERAL';
-        })->map(function ($students, $groupCode) {
-            $total = $students->count();
-            $confirmados = $students->where('asistencia_confirmada', true)->count();
+        })->map(function ($students,$groupCode) {
+            $total =$students->count();
+            $confirmados =$students->where('asistencia_confirmada', true)->count();
+            $noAsisten =$students->where('no_asistira', true)->count();
+            $pendientes =$students->where('asistencia_confirmada', false)->where('no_asistira', false)->count();
 
             return [
                 'codigo_grupo' => $groupCode,
                 'carrera' => $students->first()->carrera,
                 'total' => $total,
                 'confirmados' => $confirmados,
-                'pendientes' => $total - $confirmados,
+                'no_asisten' => $noAsisten,
+                'pendientes' => $pendientes,
                 'porcentaje' => $total > 0 ? round(($confirmados / $total) * 100) : 0,
             ];
         })->values();
@@ -48,25 +52,27 @@ class GraduateController extends Controller
     {
         $query = Graduate::orderBy('nombre_completo');
 
-        if ($grupo === 'GENERAL') {
-            $query->whereNull('grupo');
+        if ($grupo === 'GENERAL') {$query->whereNull('grupo');
         } else {
-            $query->where('grupo', $grupo);
+            $query->where('grupo',$grupo);
         }
 
-        $students = $query->get();
+        $students =$query->get();
 
         abort_if($students->isEmpty(), 404);
 
-        $carrera = $students->first()->carrera;
-        $total = $students->count();
-        $confirmados = $students->where('asistencia_confirmada', true)->count();
+        $carrera =$students->first()->carrera;
+        $total =$students->count();
+        $confirmados =$students->where('asistencia_confirmada', true)->count();
+        $noAsisten =$students->where('no_asistira', true)->count();
+        $pendientes =$students->where('asistencia_confirmada', false)->where('no_asistira', false)->count();
 
         $groupStats = [
             'total' => $total,
             'confirmados' => $confirmados,
-            'pendientes' => $total - $confirmados,
-            'porcentaje' => $total > 0 ? round(($confirmados / $total) * 100) : 0,
+            'no_asisten' => $noAsisten,
+            'pendientes' => $pendientes,
+            'porcentaje' => $total > 0 ? round(($confirmados / $total) * 100) : 0, 'porcentaje_no_asisten' =>$total > 0 ? round(($noAsisten / $total) * 100) : 0,
         ];
 
         return view('graduates.group', compact('students', 'grupo', 'carrera', 'groupStats'));
@@ -81,13 +87,12 @@ class GraduateController extends Controller
     {
         try {
             $import = new GraduatesImport();
-            Excel::import($import, $request->file('archivo_excel'));
+            Excel::import($import,$request->file('archivo_excel'));
 
             $grupoTexto = $import->grupo ? " (Grupo {$import->grupo})" : '';
             $mensaje = "Listado de {$import->carrera}{$grupoTexto} procesado correctamente: {$import->importedCount} nuevos registros agregados y {$import->updatedCount} actualizados.";
 
-            if ($import->skippedInactiveCount > 0) {
-                $mensaje .= " Se omitieron {$import->skippedInactiveCount} registros por estado inactivo.";
+            if ($import->skippedInactiveCount > 0) {$mensaje .= " Se omitieron {$import->skippedInactiveCount} registros por estado inactivo.";
             }
 
             return redirect()
@@ -100,9 +105,9 @@ class GraduateController extends Controller
         }
     }
 
-    public function update(Request $request, Graduate $graduate)
+    public function update(Request $request, Graduate$graduate)
     {
-        $validated = $request->validate([
+        $validated =$request->validate([
             'codigo' => [
                 'required',
                 'string',
@@ -112,23 +117,33 @@ class GraduateController extends Controller
             'nombre_completo' => ['required', 'string', 'max:255'],
             'carrera' => ['required', 'string', 'max:255'],
             'grupo' => ['nullable', 'string', 'max:100'],
-            'asistencia_confirmada' => ['required', 'boolean'],
+            'estado_asistencia' => ['required', Rule::in(['confirmado', 'no_asistira', 'pendiente'])],
         ]);
 
-        $confirmado = (bool) $validated['asistencia_confirmada'];
+        $estado =$validated['estado_asistencia'];
+
+        $asistenciaConfirmada =$estado === 'confirmado';
+        $noAsistira =$estado === 'no_asistira';
+
+        $confirmadoEn =$asistenciaConfirmada
+            ? ($graduate->confirmado_en ?? now())
+            : null;
+
+        $rechazadoEn =$noAsistira
+            ? ($graduate->rechazado_en ?? now())
+            : null;
 
         $graduate->update([
             'codigo' => strtoupper(trim($validated['codigo'])),
-            'nombre_completo' => mb_strtoupper(trim($validated['nombre_completo']), 'UTF-8'),
-            'carrera' => mb_strtoupper(trim($validated['carrera']), 'UTF-8'),
+            'nombre_completo' => mb_strtoupper(trim($validated['nombre_completo']), 'UTF-8'), 'carrera' => mb_strtoupper(trim($validated['carrera']), 'UTF-8'),
             'grupo' => filled($validated['grupo']) ? strtoupper(trim($validated['grupo'])) : null,
-            'asistencia_confirmada' => $confirmado,
-            'confirmado_en' => $confirmado
-                ? ($graduate->confirmado_en ?? now())
-                : null,
+            'asistencia_confirmada' => $asistenciaConfirmada,
+            'confirmado_en' => $confirmadoEn,
+            'no_asistira' => $noAsistira,
+            'rechazado_en' => $rechazadoEn,
         ]);
 
-        $grupoDestino = $graduate->grupo ?: 'GENERAL';
+        $grupoDestino =$graduate->grupo ?: 'GENERAL';
 
         return redirect()
             ->route('graduates.group', $grupoDestino)

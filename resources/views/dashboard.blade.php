@@ -35,7 +35,7 @@
             @endif
 
             <!-- Indicadores Globales -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;">
                 <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 border-b-4 border-b-[#0b4377] flex items-center justify-between">
                     <div>
                         <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Egresados</p>
@@ -60,12 +60,24 @@
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 border-b-4 border-b-[#e91e63] flex items-center justify-between">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 border-b-4 flex items-center justify-between" style="border-bottom-color: #e11d48;">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">No Podrán Asistir</p>
+                        <p class="text-3xl font-black mt-1" style="color: #e11d48;">{{ $stats['no_asisten'] ?? 0 }}</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(225, 29, 72, 0.1); color: #e11d48;">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 border-b-4 flex items-center justify-between" style="border-bottom-color: #f59e0b;">
                     <div>
                         <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Pendientes por Confirmar</p>
-                        <p class="text-3xl font-black text-[#e91e63] mt-1">{{ $stats['pendientes'] }}</p>
+                        <p class="text-3xl font-black mt-1" style="color: #d97706;">{{ $stats['pendientes'] }}</p>
                     </div>
-                    <div class="w-12 h-12 rounded-xl bg-[#e91e63]/10 flex items-center justify-center text-[#e91e63]">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(245, 158, 11, 0.12); color: #d97706;">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
@@ -88,6 +100,11 @@
                 @if($groups->isNotEmpty())
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         @foreach($groups as $group)
+                            @php
+                                $porcentajeNoAsiste = $group['total'] > 0
+                                    ? round((($group['no_asisten'] ?? 0) / $group['total']) * 100)
+                                    : 0;
+                            @endphp
                             <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200/80 hover:border-[#00aeef]/50 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
                                 <div>
                                     <div class="h-1.5 bg-gradient-to-r from-[#0b4377] via-[#00aeef] to-[#e91e63]"></div>
@@ -107,23 +124,30 @@
 
                                         <!-- Barra de Progreso -->
                                         <div class="mt-5">
-                                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                                                <div class="bg-gradient-to-r from-[#0b4377] to-[#00aeef] h-2 rounded-full transition-all duration-500" style="width: {{ $group['porcentaje'] }}%"></div>
+                                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden flex">
+                                                <div class="bg-gradient-to-r from-[#0b4377] to-[#00aeef] h-2 transition-all duration-500" style="width: {{ $group['porcentaje'] }}%"></div>
+                                                @if($porcentajeNoAsiste > 0)
+                                                    <div class="h-2 transition-all duration-500" style="width: {{ $porcentajeNoAsiste }}%; background-color: #f43f5e;"></div>
+                                                @endif
                                             </div>
                                         </div>
 
                                         <!-- Contadores del Grupo -->
-                                        <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-slate-100 text-center">
+                                        <div class="mt-5 pt-4 border-t border-slate-100 text-center" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem;">
                                             <div class="p-2 rounded-xl bg-slate-50">
                                                 <p class="text-[10px] font-bold uppercase text-slate-400">Total</p>
                                                 <p class="text-base font-black text-[#0b4377] mt-0.5">{{ $group['total'] }}</p>
                                             </div>
                                             <div class="p-2 rounded-xl bg-emerald-50/70">
-                                                <p class="text-[10px] font-bold uppercase text-emerald-600">Confirmados</p>
+                                                <p class="text-[10px] font-bold uppercase text-emerald-600">Asisten</p>
                                                 <p class="text-base font-black text-emerald-700 mt-0.5">{{ $group['confirmados'] }}</p>
                                             </div>
+                                            <div class="p-2 rounded-xl" style="background-color: rgba(255, 241, 242, 0.85);">
+                                                <p class="text-[10px] font-bold uppercase" style="color: #e11d48;">No Asist.</p>
+                                                <p class="text-base font-black mt-0.5" style="color: #be123c;">{{ $group['no_asisten'] ?? 0 }}</p>
+                                            </div>
                                             <div class="p-2 rounded-xl bg-amber-50/70">
-                                                <p class="text-[10px] font-bold uppercase text-amber-600">Pendientes</p>
+                                                <p class="text-[10px] font-bold uppercase text-amber-600">Pend.</p>
                                                 <p class="text-base font-black text-amber-700 mt-0.5">{{ $group['pendientes'] }}</p>
                                             </div>
                                         </div>
