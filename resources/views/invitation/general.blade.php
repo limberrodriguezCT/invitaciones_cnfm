@@ -252,18 +252,82 @@
                     <div class="absolute inset-3 sm:inset-4 border border-white/30 pointer-events-none"></div>
                     <div class="absolute inset-4 sm:inset-6 border border-[#e5c77b]/50 pointer-events-none"></div>
 
-                    <!-- Estrellas decorativas sutiles -->
-                    <svg class="absolute top-8 left-8 w-7 h-7 sm:w-8 sm:h-8 text-white/25 pointer-events-none" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-                        <path d="M20 2v36M2 20h36M8 8l24 24M32 8L8 32"/>
-                    </svg>
-                    <svg class="absolute top-8 right-8 w-7 h-7 sm:w-8 sm:h-8 text-white/25 pointer-events-none" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-                        <path d="M20 2v36M2 20h36M8 8l24 24M32 8L8 32"/>
-                    </svg>
-                    <svg class="absolute bottom-14 left-8 w-6 h-6 text-white/20 pointer-events-none" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-                        <path d="M20 2v36M2 20h36M8 8l24 24M32 8L8 32"/>
-                    </svg>
-                    <svg class="absolute bottom-14 right-8 w-6 h-6 text-white/20 pointer-events-none" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-                        <path d="M20 2v36M2 20h36M8 8l24 24M32 8L8 32"/>
+                    <!-- Ornamentos decembrinos elegantes (estrellas facetadas colgantes, destellos y copos de nieve) -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1800 1200" preserveAspectRatio="none">
+                        <defs>
+                            <!-- Estrella facetada de 6 puntas -->
+                            <g id="orn-estrella-facetada">
+                                <polygon points="0,-44 19,-11 38,-22 22,0 38,22 19,11 0,44 -19,11 -38,22 -22,0 -38,-22 -19,-11" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="2" stroke-linejoin="round"/>
+                                <line x1="0" y1="-44" x2="0" y2="44" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+                                <line x1="-38" y1="-22" x2="38" y2="22" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+                                <line x1="38" y1="-22" x2="-38" y2="22" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+                                <line x1="19" y1="-11" x2="-19" y2="11" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
+                                <line x1="-19" y1="-11" x2="19" y2="11" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
+                                <line x1="-22" y1="0" x2="22" y2="0" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
+                                <circle cx="0" cy="0" r="3.5" fill="rgba(255,255,255,0.65)"/>
+                            </g>
+
+                            <!-- Destello de 8 rayos -->
+                            <g id="orn-destello">
+                                <circle cx="0" cy="0" r="3" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="1.8"/>
+                                <line x1="0" y1="-22" x2="0" y2="-6" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="0" y1="6" x2="0" y2="22" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="-22" y1="0" x2="-6" y2="0" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="6" y1="0" x2="22" y2="0" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="-12" y1="-12" x2="-5" y2="-5" stroke="rgba(255,255,255,0.42)" stroke-width="1.6" stroke-linecap="round"/>
+                                <line x1="5" y1="5" x2="12" y2="12" stroke="rgba(255,255,255,0.42)" stroke-width="1.6" stroke-linecap="round"/>
+                                <line x1="12" y1="-12" x2="5" y2="-5" stroke="rgba(255,255,255,0.42)" stroke-width="1.6" stroke-linecap="round"/>
+                                <line x1="-5" y1="5" x2="-12" y2="12" stroke="rgba(255,255,255,0.42)" stroke-width="1.6" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Copo de nieve de 6 brazos -->
+                            <g id="orn-copo-nieve">
+                                <g stroke="rgba(255,255,255,0.42)" stroke-width="2.1" stroke-linecap="round" fill="none">
+                                    <line x1="0" y1="-28" x2="0" y2="28"/>
+                                    <polyline points="-7,-19 0,-12 7,-19"/>
+                                    <polyline points="-7,19 0,12 7,19"/>
+                                </g>
+                                <g transform="rotate(60)" stroke="rgba(255,255,255,0.42)" stroke-width="2.1" stroke-linecap="round" fill="none">
+                                    <line x1="0" y1="-28" x2="0" y2="28"/>
+                                    <polyline points="-7,-19 0,-12 7,-19"/>
+                                    <polyline points="-7,19 0,12 7,19"/>
+                                </g>
+                                <g transform="rotate(120)" stroke="rgba(255,255,255,0.42)" stroke-width="2.1" stroke-linecap="round" fill="none">
+                                    <line x1="0" y1="-28" x2="0" y2="28"/>
+                                    <polyline points="-7,-19 0,-12 7,-19"/>
+                                    <polyline points="-7,19 0,12 7,19"/>
+                                </g>
+                                <circle cx="0" cy="0" r="3" fill="rgba(255,255,255,0.5)"/>
+                            </g>
+                        </defs>
+
+                        <!-- Izquierda superior: estrellas colgantes + destellos -->
+                        <line x1="138" y1="48" x2="138" y2="122" stroke="rgba(255,255,255,0.42)" stroke-width="1.8"/>
+                        <use href="#orn-estrella-facetada" transform="translate(138, 166)"/>
+                        <line x1="234" y1="48" x2="234" y2="94" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+                        <use href="#orn-estrella-facetada" transform="translate(234, 120) scale(0.58)"/>
+                        <use href="#orn-destello" transform="translate(182, 266) scale(0.92)"/>
+                        <use href="#orn-destello" transform="translate(134, 348) scale(0.75)"/>
+
+                        <!-- Derecha superior: estrellas colgantes + destellos -->
+                        <line x1="1662" y1="48" x2="1662" y2="122" stroke="rgba(255,255,255,0.42)" stroke-width="1.8"/>
+                        <use href="#orn-estrella-facetada" transform="translate(1662, 166)"/>
+                        <line x1="1566" y1="48" x2="1566" y2="94" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+                        <use href="#orn-estrella-facetada" transform="translate(1566, 120) scale(0.58)"/>
+                        <use href="#orn-destello" transform="translate(1618, 266) scale(0.92)"/>
+                        <use href="#orn-destello" transform="translate(1666, 348) scale(0.75)"/>
+
+                        <!-- Flancos medios e inferiores: copos de nieve y destellos -->
+                        <use href="#orn-copo-nieve" transform="translate(116, 495) scale(0.82)"/>
+                        <use href="#orn-copo-nieve" transform="translate(1684, 495) scale(0.82)"/>
+
+                        <use href="#orn-copo-nieve" transform="translate(148, 865) scale(0.95)"/>
+                        <use href="#orn-destello" transform="translate(232, 945) scale(0.85)"/>
+                        <use href="#orn-destello" transform="translate(122, 995) scale(0.68)"/>
+
+                        <use href="#orn-copo-nieve" transform="translate(1652, 865) scale(0.95)"/>
+                        <use href="#orn-destello" transform="translate(1568, 945) scale(0.85)"/>
+                        <use href="#orn-destello" transform="translate(1678, 995) scale(0.68)"/>
                     </svg>
 
                     <!-- Ondas institucionales inferiores -->
@@ -275,7 +339,7 @@
 
                     <div class="relative z-10 h-full flex flex-col justify-between px-8 sm:px-14 pt-7 sm:pt-10 pb-5 sm:pb-7 text-center">
 
-                        <!-- Cabecera con Logos Gobierno + INATEC y Logo Olof Palme más abajo -->
+                        <!-- Cabecera con Logos Gobierno + INATEC y Logo Olof Palme -->
                         <header class="flex flex-col items-center">
                             <div class="flex items-center justify-center gap-5 sm:gap-7">
                                 <img src="{{ $logoGobierno }}" alt="Gobierno de Reconciliación y Unidad Nacional" class="logo-screen h-9 sm:h-12 w-auto object-contain">
@@ -393,18 +457,35 @@
                     <div class="absolute inset-3 sm:inset-4 border border-white/30 pointer-events-none"></div>
                     <div class="absolute inset-4 sm:inset-6 border border-[#e5c77b]/50 pointer-events-none"></div>
 
-                    <!-- Estrellas decorativas sutiles -->
-                    <svg class="absolute top-8 left-8 w-7 h-7 sm:w-8 sm:h-8 text-white/25 pointer-events-none" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-                        <path d="M20 2v36M2 20h36M8 8l24 24M32 8L8 32"/>
-                    </svg>
-                    <svg class="absolute top-8 right-8 w-7 h-7 sm:w-8 sm:h-8 text-white/25 pointer-events-none" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-                        <path d="M20 2v36M2 20h36M8 8l24 24M32 8L8 32"/>
-                    </svg>
-                    <svg class="absolute bottom-14 left-8 w-6 h-6 text-white/20 pointer-events-none" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-                        <path d="M20 2v36M2 20h36M8 8l24 24M32 8L8 32"/>
-                    </svg>
-                    <svg class="absolute bottom-14 right-8 w-6 h-6 text-white/20 pointer-events-none" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
-                        <path d="M20 2v36M2 20h36M8 8l24 24M32 8L8 32"/>
+                    <!-- Ornamentos decembrinos elegantes (estrellas facetadas colgantes, destellos y copos de nieve) -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1800 1200" preserveAspectRatio="none">
+                        <!-- Izquierda superior: estrellas colgantes + destellos -->
+                        <line x1="138" y1="48" x2="138" y2="122" stroke="rgba(255,255,255,0.42)" stroke-width="1.8"/>
+                        <use href="#orn-estrella-facetada" transform="translate(138, 166)"/>
+                        <line x1="234" y1="48" x2="234" y2="94" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+                        <use href="#orn-estrella-facetada" transform="translate(234, 120) scale(0.58)"/>
+                        <use href="#orn-destello" transform="translate(182, 266) scale(0.92)"/>
+                        <use href="#orn-destello" transform="translate(134, 348) scale(0.75)"/>
+
+                        <!-- Derecha superior: estrellas colgantes + destellos -->
+                        <line x1="1662" y1="48" x2="1662" y2="122" stroke="rgba(255,255,255,0.42)" stroke-width="1.8"/>
+                        <use href="#orn-estrella-facetada" transform="translate(1662, 166)"/>
+                        <line x1="1566" y1="48" x2="1566" y2="94" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+                        <use href="#orn-estrella-facetada" transform="translate(1566, 120) scale(0.58)"/>
+                        <use href="#orn-destello" transform="translate(1618, 266) scale(0.92)"/>
+                        <use href="#orn-destello" transform="translate(1666, 348) scale(0.75)"/>
+
+                        <!-- Flancos medios e inferiores: copos de nieve y destellos -->
+                        <use href="#orn-copo-nieve" transform="translate(116, 495) scale(0.82)"/>
+                        <use href="#orn-copo-nieve" transform="translate(1684, 495) scale(0.82)"/>
+
+                        <use href="#orn-copo-nieve" transform="translate(148, 865) scale(0.95)"/>
+                        <use href="#orn-destello" transform="translate(232, 945) scale(0.85)"/>
+                        <use href="#orn-destello" transform="translate(122, 995) scale(0.68)"/>
+
+                        <use href="#orn-copo-nieve" transform="translate(1652, 865) scale(0.95)"/>
+                        <use href="#orn-destello" transform="translate(1568, 945) scale(0.85)"/>
+                        <use href="#orn-destello" transform="translate(1678, 995) scale(0.68)"/>
                     </svg>
 
                     <!-- Ondas institucionales inferiores -->
@@ -416,7 +497,7 @@
 
                     <div class="relative z-10 h-full flex flex-col justify-between px-8 sm:px-14 pt-6 sm:pt-9 pb-4 sm:pb-6 text-center">
 
-                        <!-- Cabecera con Logos Gobierno + INATEC y Logo Olof Palme más abajo -->
+                        <!-- Cabecera con Logos Gobierno + INATEC y Logo Olof Palme -->
                         <header class="flex flex-col items-center">
                             <div class="flex items-center justify-center gap-5 sm:gap-7">
                                 <img src="{{ $logoGobierno }}" alt="Gobierno de Reconciliación y Unidad Nacional" class="logo-screen h-9 sm:h-11 w-auto object-contain">
@@ -695,6 +776,174 @@
             ctx.restore();
         }
 
+        // Estrella facetada de 6 puntas con cordón colgante desde el marco superior
+        function dibujarEstrellaColgante(ctx, cx, yInicioCordon, cy, radio, opacidad = 0.48) {
+            ctx.save();
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+
+            // Cordón vertical desde el borde superior
+            ctx.strokeStyle = `rgba(255, 255, 255, ${opacidad * 0.88})`;
+            ctx.lineWidth = Math.max(1.3, radio * 0.042);
+            ctx.beginPath();
+            ctx.moveTo(cx, yInicioCordon);
+            ctx.lineTo(cx, cy - radio);
+            ctx.stroke();
+
+            const radioInterno = radio * 0.48;
+            const puntos = [];
+            for (let i = 0; i < 12; i++) {
+                const ang = (-90 + i * 30) * (Math.PI / 180);
+                const r = i % 2 === 0 ? radio : radioInterno;
+                puntos.push({
+                    x: cx + Math.cos(ang) * r,
+                    y: cy + Math.sin(ang) * r,
+                });
+            }
+
+            // Facetas internas radiales hacia el centro
+            ctx.strokeStyle = `rgba(255, 255, 255, ${opacidad * 0.65})`;
+            ctx.lineWidth = Math.max(1.1, radio * 0.032);
+            ctx.beginPath();
+            for (const pt of puntos) {
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.stroke();
+
+            // Contorno exterior de la estrella
+            ctx.strokeStyle = `rgba(255, 255, 255, ${opacidad})`;
+            ctx.lineWidth = Math.max(1.5, radio * 0.048);
+            ctx.beginPath();
+            ctx.moveTo(puntos[0].x, puntos[0].y);
+            for (let i = 1; i < puntos.length; i++) {
+                ctx.lineTo(puntos[i].x, puntos[i].y);
+            }
+            ctx.closePath();
+            ctx.stroke();
+
+            // Núcleo central luminoso
+            ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.85, opacidad + 0.18)})`;
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.max(2, radio * 0.08), 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // Destello de 8 rayos con anillo central
+        function dibujarDestello(ctx, cx, cy, radio, opacidad = 0.52) {
+            ctx.save();
+            ctx.lineCap = 'round';
+            const rCentro = Math.max(2.2, radio * 0.14);
+            const rDiag = radio * 0.55;
+            const rDiagInicio = rCentro * 1.45;
+
+            ctx.strokeStyle = `rgba(255, 255, 255, ${opacidad})`;
+            ctx.lineWidth = Math.max(1.4, radio * 0.085);
+            ctx.beginPath();
+            ctx.arc(cx, cy, rCentro, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // 4 rayos cardinales
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - radio);
+            ctx.lineTo(cx, cy - rCentro * 1.8);
+            ctx.moveTo(cx, cy + rCentro * 1.8);
+            ctx.lineTo(cx, cy + radio);
+            ctx.moveTo(cx - radio, cy);
+            ctx.lineTo(cx - rCentro * 1.8, cy);
+            ctx.moveTo(cx + rCentro * 1.8, cy);
+            ctx.lineTo(cx + radio, cy);
+            ctx.stroke();
+
+            // 4 rayos diagonales cortos
+            ctx.strokeStyle = `rgba(255, 255, 255, ${opacidad * 0.78})`;
+            ctx.lineWidth = Math.max(1.2, radio * 0.068);
+            const d1 = rDiagInicio * Math.SQRT1_2;
+            const d2 = rDiag * Math.SQRT1_2;
+            ctx.beginPath();
+            ctx.moveTo(cx - d2, cy - d2);
+            ctx.lineTo(cx - d1, cy - d1);
+            ctx.moveTo(cx + d1, cy + d1);
+            ctx.lineTo(cx + d2, cy + d2);
+            ctx.moveTo(cx + d2, cy - d2);
+            ctx.lineTo(cx + d1, cy - d1);
+            ctx.moveTo(cx - d1, cy + d1);
+            ctx.lineTo(cx - d2, cy + d2);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        // Copo de nieve simétrico de 6 brazos con ramificaciones en V
+        function dibujarCopoNieve(ctx, cx, cy, radio, opacidad = 0.42) {
+            ctx.save();
+            ctx.strokeStyle = `rgba(255, 255, 255, ${opacidad})`;
+            ctx.lineWidth = Math.max(1.5, radio * 0.075);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            for (let i = 0; i < 6; i++) {
+                const ang = (i * 60) * (Math.PI / 180);
+                const cosA = Math.cos(ang);
+                const sinA = Math.sin(ang);
+
+                const tipX = cx + cosA * radio;
+                const tipY = cy + sinA * radio;
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(tipX, tipY);
+
+                // Ramificación V cerca de la punta
+                const baseR = radio * 0.46;
+                const baseX = cx + cosA * baseR;
+                const baseY = cy + sinA * baseR;
+                const ramaLen = radio * 0.34;
+                const angIzq = ang - 0.72;
+                const angDer = ang + 0.72;
+
+                ctx.moveTo(baseX + Math.cos(angIzq) * ramaLen, baseY + Math.sin(angIzq) * ramaLen);
+                ctx.lineTo(baseX, baseY);
+                ctx.lineTo(baseX + Math.cos(angDer) * ramaLen, baseY + Math.sin(angDer) * ramaLen);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = `rgba(255, 255, 255, ${opacidad * 1.15})`;
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.max(2, radio * 0.1), 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function dibujarOrnamentosDecembrinos(ctx, W) {
+            // Izquierda superior
+            dibujarEstrellaColgante(ctx, 138, 48, 166, 44, 0.48);
+            dibujarEstrellaColgante(ctx, 234, 48, 120, 25, 0.38);
+            dibujarDestello(ctx, 182, 266, 20, 0.52);
+            dibujarDestello(ctx, 134, 348, 16, 0.44);
+
+            // Derecha superior
+            dibujarEstrellaColgante(ctx, W - 138, 48, 166, 44, 0.48);
+            dibujarEstrellaColgante(ctx, W - 234, 48, 120, 25, 0.38);
+            dibujarDestello(ctx, W - 182, 266, 20, 0.52);
+            dibujarDestello(ctx, W - 134, 348, 16, 0.44);
+
+            // Flancos medios e inferiores
+            dibujarCopoNieve(ctx, 116, 495, 23, 0.38);
+            dibujarCopoNieve(ctx, W - 116, 495, 23, 0.38);
+
+            dibujarCopoNieve(ctx, 148, 865, 27, 0.44);
+            dibujarDestello(ctx, 232, 945, 19, 0.48);
+            dibujarDestello(ctx, 122, 995, 15, 0.40);
+
+            dibujarCopoNieve(ctx, W - 148, 865, 27, 0.44);
+            dibujarDestello(ctx, W - 232, 945, 19, 0.48);
+            dibujarDestello(ctx, W - 122, 995, 15, 0.40);
+        }
+
         function dibujarLineaOrnamental(ctx, cx, y, ancho) {
             const grad = ctx.createLinearGradient(cx - ancho / 2, y, cx + ancho / 2, y);
             grad.addColorStop(0, 'rgba(229, 199, 123, 0)');
@@ -706,7 +955,7 @@
             ctx.fillRect(cx - ancho / 2, y, ancho, 2);
         }
 
-        function dibujarFondoCeremonial(ctx, W, H, alturaOnda = 110) {
+        function dibujarFondoCeremonial(ctx, W, H, alturaOnda = 110, conOrnamentosDecembrinos = false) {
             const gradBg = ctx.createRadialGradient(W / 2, H * 0.38, 80, W / 2, H * 0.5, W * 0.68);
             gradBg.addColorStop(0, '#0042b3');
             gradBg.addColorStop(0.55, '#002b7a');
@@ -729,10 +978,14 @@
             ctx.lineWidth = 2;
             ctx.strokeRect(48, 48, W - 96, H - 96);
 
-            dibujarEstrellaDecorativa(ctx, 98, 98, 26);
-            dibujarEstrellaDecorativa(ctx, W - 98, 98, 26);
-            dibujarEstrellaDecorativa(ctx, 130, H - 155, 18);
-            dibujarEstrellaDecorativa(ctx, W - 130, H - 155, 18);
+            if (conOrnamentosDecembrinos) {
+                dibujarOrnamentosDecembrinos(ctx, W);
+            } else {
+                dibujarEstrellaDecorativa(ctx, 98, 98, 26);
+                dibujarEstrellaDecorativa(ctx, W - 98, 98, 26);
+                dibujarEstrellaDecorativa(ctx, 130, H - 155, 18);
+                dibujarEstrellaDecorativa(ctx, W - 130, H - 155, 18);
+            }
 
             const escala = alturaOnda / 110;
             ctx.save();
@@ -793,7 +1046,7 @@
         }
 
         function dibujarFranjaDatos(ctx, W, stripY, stripH, fecha, hora, lugar1, lugar2, ampliado = false) {
-            const stripX = ampliado ? 110 : 160;
+            const stripX = ampliado ? 140 : 160;
             const stripW = W - stripX * 2;
 
             ctx.fillStyle = ampliado ? 'rgba(255, 255, 255, 0.055)' : 'rgba(255, 255, 255, 0.045)';
@@ -872,7 +1125,7 @@
                 canvas.height = H;
                 const ctx = canvas.getContext('2d');
 
-                dibujarFondoCeremonial(ctx, W, H, 110);
+                dibujarFondoCeremonial(ctx, W, H, 110, false);
                 dibujarLogosSuperiores(ctx, W, 86, 98, 520);
 
                 ctx.textAlign = 'center';
@@ -971,12 +1224,11 @@
                 canvas.height = H;
                 const ctx = canvas.getContext('2d');
 
-                dibujarFondoCeremonial(ctx, W, H, 76);
+                dibujarFondoCeremonial(ctx, W, H, 76, true);
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'alphabetic';
 
                 if (modo === 'general') {
-                    // Logos superiores bajados con mejor aire respecto al marco dorado
                     dibujarLogosSuperiores(ctx, W, 88, 92, 500);
 
                     if (canvasLogoOlofLimpio) {
@@ -1006,7 +1258,6 @@
                     ctx.fillText('Tenemos el honor de invitarle a celebrar el esfuerzo, dedicación y', W / 2, 540);
                     ctx.fillText('culminación exitosa de los estudios de nuestros nuevos Técnicos Profesionales.', W / 2, 574);
 
-                    // Bloque ampliado de Fecha, Hora y Lugar
                     dibujarFranjaDatos(ctx, W, 610, 142, 'Sábado, 12 de diciembre de 2026', '10:00 a.m.', 'Auditorio del Centro Tecnológico', 'Olof Palme, Estelí', true);
 
                     ctx.fillStyle = '#FFFFFF';
@@ -1019,14 +1270,12 @@
                     ctx.fillText('TECNOLÓGICO NACIONAL • EDUCACIÓN GRATUITA Y DE CALIDAD', W / 2, 840);
                     ctx.letterSpacing = '0px';
 
-                    // Logo 47/19 grande, recortado y centrado abajo
                     if (canvasLogo4719Limpio) {
                         const h4719 = 242;
                         const w4719 = h4719 * (canvasLogo4719Limpio.width / canvasLogo4719Limpio.height);
                         ctx.drawImage(canvasLogo4719Limpio, (W - w4719) / 2, 860, w4719, h4719);
                     }
                 } else {
-                    // TARJETA 5: INVITADO (CON NOMBRE, CARGO Y BLOQUES AMPLIADOS)
                     dibujarLogosSuperiores(ctx, W, 82, 88, 490);
 
                     if (canvasLogoOlofLimpio) {
@@ -1048,10 +1297,9 @@
                     ctx.font = '700 76px "Cormorant Garamond", Georgia, serif';
                     ctx.fillText('Promoción de Educación Técnica', W / 2, 394);
 
-                    // Bloque ceremonial ampliado para Nombre y Cargo del Invitado
-                    const boxX = 180;
+                    const boxX = 210;
                     const boxY = 418;
-                    const boxW = W - 360;
+                    const boxW = W - 420;
                     const boxH = cargoInv ? 142 : 104;
 
                     ctx.fillStyle = 'rgba(255, 255, 255, 0.055)';
@@ -1084,7 +1332,6 @@
                     ctx.fillText('Tenemos el honor de invitarle a celebrar el esfuerzo, dedicación y', W / 2, textY);
                     ctx.fillText('culminación exitosa de los estudios de nuestros nuevos Técnicos Profesionales.', W / 2, textY + 32);
 
-                    // Bloque ampliado de Fecha, Hora y Lugar
                     const stripY = textY + 62;
                     dibujarFranjaDatos(ctx, W, stripY, 138, 'Sábado, 12 de diciembre de 2026', '10:00 a.m.', 'Auditorio del Centro Tecnológico', 'Olof Palme, Estelí', true);
 
@@ -1099,7 +1346,6 @@
                     ctx.fillText('TECNOLÓGICO NACIONAL • EDUCACIÓN GRATUITA Y DE CALIDAD', W / 2, closeY + 34);
                     ctx.letterSpacing = '0px';
 
-                    // Logo 47/19 grande, recortado y centrado abajo
                     if (canvasLogo4719Limpio) {
                         const topLogo47 = closeY + 50;
                         const h4719 = Math.max(205, Math.min(220, 1110 - topLogo47));
