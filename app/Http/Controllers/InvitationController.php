@@ -7,6 +7,11 @@ use Illuminate\Http\JsonResponse;
 
 class InvitationController extends Controller
 {
+    public function general()
+    {
+        return view('invitation.general');
+    }
+
     public function show(Graduate $graduate)
     {
         return view('invitation.show', compact('graduate'));
@@ -55,4 +60,4 @@ class InvitationController extends Controller
             'rechazado_en' => $graduate->rechazado_en->format('d/m/Y h:i A'),
         ]);
     }
-}
+}   
